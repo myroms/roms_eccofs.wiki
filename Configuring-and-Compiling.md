@@ -136,7 +136,7 @@ Options:
     -noclean    Do not clean already compiled objects
 ```
 
-### How to Compile ROMS Split 4D-Var
+### How to Compile Split 4D-Var
    
 To compile **ROMS** mised-resolution, splitdata assimilation executables for **4D-Var** outer and inner loops, use:
   ``` d
