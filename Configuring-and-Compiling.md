@@ -29,7 +29,7 @@ setenv ROMS_ROOT_DIR  MyDownlodLocationDirectory
 ```
 The GNU make and CMake **build scripts** will use this environmental variable when compiling [roms](https://github.com/myroms/roms) or any of the [Test Cases](https://github.com/myroms/roms_test) without the need to customize the location of the **ROMS** source code.
 
-Users must study the **build scripts** to learn how to customize them. Notice that there are a few options for their execution:
+Users must study the **build scripts** to learn how to customize them. Notice that there are a few options for their execution. To compile a regular nonlinear kernel **ROMS** configuration, as the one **`Forward`** subdirectory, we have:
 
 ``` d
 Usage:
@@ -73,8 +73,6 @@ git clone https://www.github.com/myroms/roms.git src
 cd src
 git checkout feature/kernel
 ```
-The **CMake build** scripts (**cbuild_roms.csh** and **cbuild_roms.sh**) are more complicated and are intended for advanced users.
-
 The **CMake build** scripts (**cbuild_roms.csh** and **cbuild_roms.sh**) are more complicated and are intended for advanced users.
 
 ## Compiling ROMS Split 4D-Var
@@ -138,9 +136,9 @@ Options:
     -noclean    Do not clean already compiled objects
 ```
 
-### How to Compile ROMS:
+### How to Compile ROMS Split 4D-Var
    
-To compile **ROMS** data assimilation executables for **4D-Var** outer and inner loops, use:
+To compile **ROMS** mised-resolution, splitdata assimilation executables for **4D-Var** outer and inner loops, use:
   ``` d
     build_split.sh -nl -pio -j 10                 creates executable romsM_nl
     build_split.sh -da -pio -j 10                 creates executable romsM_da
@@ -156,7 +154,7 @@ Please review the **build** script because it contains **CPP** options for each 
 sets standard **CPP** options for both executables. This strategy is preferable to having a **ROMS**
 header file for the 3km and 6km grids.
 
-To submit the job on 12 CPUs via SLURM or not, use:
+To submit the job on **N** CPUs via SLURM or not, use:
   ``` d
     sbatch submit_mixres_rbl4dvar.sh        or
     submit_mixres_rbl4dvar.sh > & log &
