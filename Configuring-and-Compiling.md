@@ -48,7 +48,7 @@ Options:
 
                   build_roms.sh -g -j 10
 
-    -j [N]      Compile in parallel using N CPUs
+    -j [N]      Compile in parallel using N CPUs,
                   omit argument for all available CPUs
 
     -pio        Compile with the PIO (Parallel I/O) NetCDF library
@@ -74,3 +74,91 @@ cd src
 git checkout feature/kernel
 ```
 The **CMake build** scripts (**cbuild_roms.csh** and **cbuild_roms.sh**) are more complicated and are intended for advanced users.
+
+The **CMake build** scripts (**cbuild_roms.csh** and **cbuild_roms.sh**) are more complicated and are intended for advanced users.
+
+## Compiling ROMS Split 4D-Var
+
+The **ECCOFS** application uses a **ROMS** split **RBL4D-Var** mixed-resolution algorithm
+for computer efficiency. It is configured with **ECCOFS** 3 km and 6 km grids. In the
+**mixed-resolution** scheme, the **4D-Var** outer loops (**Background** and **Analysis** phases)
+are run at 3km grid (**1667x1443x50**) resolution. In contrast, the inner loops
+(**Increment** phase) are run at a coarser 6km grid (**834x722x50**) resolution to
+accelerate the computations. The coarse **grid 4D-Var increment**s are interpolated to
+the finer grid in the **Analysis** phase using the **roms_interp** and **roms2roms**
+CLASS objects.
+
+In the **Background** phase, the coarse grid trajectory needed to linearize the tangent
+linear (**TLM**) and adjoint (**ADM**) model kernels is extracted by a decimation of the
+3km grid solution using the CPP option **GRID_EXTRACT**. Grid decimation is only possible
+if the parent grid (**ECCOFS3km**, **Lm=1665** and **Mm=1441**) size satisfies
+**MOD(Lm+1, 2) = 0** and **MOD(Mm+1, 2) = 0**.
+
+The mixed-resolution split 4d-Var scheme requires a different build script (**build_split.csh**,
+**build_split.sh**, **cbuild_split.csh**, or **cbuild_split.sh**) with slightly different 
+options than shown above:
+
+``` d
+Usage:
+
+    ./build_split.sh [options]
+or
+   ./cbuild_roms.sh [options]
+
+Options:
+
+    -da         Compile data assimilation executable (inner loops)
+
+                  build_split.sh -da -j 10
+
+    -nl         Compile nonlinear trajectory executable (outer loops)
+
+                  build_split.sh -nl -j 10
+
+    -b          Compile a specific ROMS GitHub branch
+
+                  build_split.sh -nl -j 10 -b feature/kernel
+
+    -g          Compile with debug flag (slower code)
+
+                  build_split.sh -g -nl -j 10
+
+    -j [N]      Compile in parallel using N CPUs,
+                  omit argument for all available CPUs
+
+    -p macro    Prints any Makefile macro value. For example,
+
+                  build_split.sh -p FFLAGS
+
+    -pio        Compile with the PIO (Parallel I/O) NetCDF library
+                  Otherwise, it used the standard NetCDF library (slower)
+
+                  build_split.sh -nl -pio -j 10
+
+    -noclean    Do not clean already compiled objects
+```
+
+### How to Compile ROMS:
+   
+To compile **ROMS** data assimilation executables for **4D-Var** outer and inner loops, use:
+  ``` d
+    build_split.sh -nl -pio -j 10                 creates executable romsM_nl
+    build_split.sh -da -pio -j 10                 creates executable romsM_da
+  ```
+Notice it asks to compile with the **PIO-NetCDF** library (**-pio** option) to speed up the
+computations. Also, the **4D-Var split** scheme uses two different executables for **ROMS**:
+  ``` d
+      romsM_nl       Nonlinear driver for RBL4D-Var Background and Analysis phases, outer loops
+
+      romsM_da       Data assimilation driver for RBL4D-Var Increment phase, inner loops
+  ```
+Please review the **build** script because it contains **CPP** options for each executable. Also, it
+sets standard **CPP** options for both executables. This strategy is preferable to having a **ROMS**
+header file for the 3km and 6km grids.
+
+To submit the job on 12 CPUs via SLURM or not, use:
+  ``` d
+    sbatch submit_mixres_rbl4dvar.sh        or
+    submit_mixres_rbl4dvar.sh > & log &
+  ```
+Users may modify the number of processors to use in the **submit_mixres_rbl4dvar.sh** script.
