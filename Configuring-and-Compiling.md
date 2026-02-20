@@ -137,7 +137,7 @@ Options:
 ```
 
 ---
-**<h4>How to Compile Split 4D-Var:</h4>**
+**How to Compile Split 4D-Var:**
 
 To compile **ROMS** mised-resolution, splitdata assimilation executables for **4D-Var** outer and inner loops, use:
   ``` d
