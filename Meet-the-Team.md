@@ -4,7 +4,7 @@ You can mention a person or [team](https://docs.github.com/en/organizations/orga
 
 ## Project Principal investigators
 
- John Wilkin
+John Wilkin
 Andrew Moore
 Ruoying He
 
@@ -14,11 +14,12 @@ Ruoying He
 
 Youstina Elzahaby
 Hernan Arango
- Julia Levin
+Julia Levin
 Eli Hunter
 
 ### UC Santa Cruz
 
+Aryan Safaie
 Chris Edwards
 	
 ### Fathom Science
