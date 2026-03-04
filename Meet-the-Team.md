@@ -12,22 +12,23 @@ Ruoying He
 
 ### Rutgers
 
-      Youstina Elzahaby
-      Hernan Arango
-      Julia Levin
+Youstina Elzahaby
+Hernan Arango
+ Julia Levin
+Eli Hunter
 
 ### UC Santa Cruz
 
-	Chris Edwards
+Chris Edwards
 	
 ### Fathom Science
 
-      Haibo Zong
-      Michael Gray
+Haibo Zong
+Michael Gray
       
 ### NOAA
 
-      Alex Kurapov
-      Bahram Kahrzei
-      AJ Kammerer
-      Parisa Heidary
+Alex Kurapov
+Bahram Kahrzei
+AJ Kammerer
+Parisa Heidary
