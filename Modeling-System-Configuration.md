@@ -17,3 +17,23 @@ Sub-tidal frequency open boundary conditions are drawn from the Copernicus Marin
 
 ### Rivers
 Daily average forecast river discharge data from the Global Flood Awareness System (GloFAS) (Harrigan et al. 2020) is applied at some 100 coastal points (Figure 4) where annual mean discharge in GloFAS exceeds 50 m<sup>3</sup> s<sup>-1</sup>.
+
+## Data assimilation methodology
+
+### Mixed resolution 4DVAR
+
+The objective for forecast model horizontal resolution was that it should be at least submesoscale admitting, which can be achieved with an approximately 3-km grid spacing because the first baroclinic Rossby radius is some 30 km or more throughout most of the model domain. A 3-km mesh is adequate for representing key topographic features of the ECCOFS coastal ocean principal islands and passages.
+
+However, experience with WCOFS Ð whose domain is only one fourth the size of ECCOFS Ð is that 3-km resolution is not feasible for real-time operational 4D-Var DA. Recognizing that oceanic conditions that can be meaningfully constrained by existing observing networks have length scales much greater than 3 km, we developed a Mixed Resolution assimilation approach wherein the ocean forecast is computed on the 3-km grid, but the iterations of the Tangent Linear (TL) and Adjoint (AD) model inner loops of 4D-Var are computed on a lower resolution (6-km) grid that demands much less time for execution. The fine-to-coarse grid mapping is by simple decimation. Upon convergence of TL/AD iterations, the anomaly increments in ocean model state on the 6-km grid are smoothed on the scale of the background error covariance are interpolated to the 3-km grid (with extrapolation at the coast) to initialize the new nonlinear model forecast. Resolved ocean submesoscale features in the prior analysis are carried forward to the new forecast.
+
+### Background error covariance
+
+ROMS presently models the Background (BG) error covariance (the approximate assumed error in the prior analysis) via a mono-variate explicit pseudo-heat diffusion operator following Weaver and Courtier (2001). This effectively smooths the implicit flow-dependent covariance between state variables embodied in the TL/AD model inner loops. However, no single length scale is appropriate throughout the full model domain. Assuming that the BG covariance scale is proportional to the first baroclinic Rossby radius, Figure 5 shows how much this scale varies within the ECCOFS domain from some 90 km in the low latitude Caribbean Sea to 10 km or less on broad continental shelves.
+
+We have developed an implicit solver for the diffusion operator that allows for a spatially dependent length scale, and are experimenting with scaling the BG error smoothing in proportion to the local Rossby radius.
+
+### Background error Quality Control
+
+We use the ROMS background error quality control (BGQC) method to screen out errant observations that have not been flagged by the observing systems directly. Where the difference between a new observation and the prior forecast is more than a few standard deviations of the climatological mesoscale variance, the observation is flagged
+
+
