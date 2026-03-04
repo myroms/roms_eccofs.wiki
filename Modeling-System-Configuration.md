@@ -4,6 +4,8 @@
 
 The ECCOFS model domain is shown in Figure 1. The forecast model grid has uniform resolution of 3 km in a Lambert Conformal Projection. The bathymetry is adapted from GEBCO (2023), with selected edits to achieve stability of the ROMS model in regions of complex or steep topography, and at the perimeter to match the bathymetry of the Copernicus ocean forecast system that sets the open boundary conditions. ROMS uses a bathymetry-following, vertically stretched coordinate system that in ECCOFS is configured with 50 levels, giving near-surface vertical resolution of 0.1 m, 1.5 m and 5 m in water depths of 5 m, 100 m, 5000 m, respectively. 
 
+<img width="1024" alt="image" src="https://github.com/user-attachments/assets/e99d23af-bbf2-46ad-a143-f7096d9e792f" />
+
 ### Meteorological forcing
 
 The meteorological forcing data are marine boundary layer conditions (air temperature, humidity, pressure), net shortwave radiation, and downward longwave radiation at 1-hourly intervals from the NWS High Resolution Rapid Refresh (HRRR) 4-km, 48-hour forecast for the northwest Atlantic Ocean, Gulf of Mexico and western Caribbean Sea. In regions beyond the HRRR domain, and in forecast days 3 to 5, the NWS GFS forecast is adopted (Figure 2). The data are accessed daily from the AWS Open Data Registry. ROMS computes air-sea fluxes of heat and momentum from the marine boundary data and ocean temperature using the COARE3.5 bulk fluxes algorithm (Edson et al. 2013).
