@@ -1,6 +1,6 @@
 * [[Overview]]
 * [[Modeling System Configuration]] 
-* [[Modeling-System-Configuration#domain-and-bathymetry]] (Domain and Bathymetry)
+[Domain and Bathymetry](Modeling-System-Configuration#domain-and-bathymetry)
 * [[Observations]]  
 * [[Meet the Team]]  
 * [[Contact]]  
