@@ -6,5 +6,3 @@ The ECCOFS configuration is being used as a test-bed for several new development
 
 In the spirit of open-source, open-science modeling, the ECCOFS group is making openly accessible the model figuration and all inputs files to enable external users to experiment with model options or configure complementary coupled earth system or ecosystem models. Software tools to configure one-way downscaling nested sub-domains for regional applications will also be available.
 Example provisional outputs from the prototype ECCOFS can be browsed at https://eccofs.fathomscience.com/, and the full resolution model outputs will eventually be accessible via the AWS Open Data Registry and NOAA Open Data Dissemination (NODD) Program in analysis ready cloud optimized format.
-
-<img width="1024" alt="image" src="https://github.com/user-attachments/assets/e99d23af-bbf2-46ad-a143-f7096d9e792f" />
