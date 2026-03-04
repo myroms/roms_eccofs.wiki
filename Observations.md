@@ -1,7 +1,7 @@
 ## Observations assimilated
 
-Table of data with source and sampling resolution
+Table of data presently being assimilated, with data source and sampling resolution
 
-## Observation operators
+## New observation operators
 
-## Observations to be assimilated in the future
+## Future observations to be added
