@@ -41,6 +41,9 @@ ROMS presently models the Background (BG) error covariance (the approximate assu
 
 We have developed an implicit solver for the diffusion operator that allows for a spatially dependent length scale, and are experimenting with scaling the BG error smoothing in proportion to the local Rossby radius.
 
+<img width="389" height="288" alt="image" src="https://github.com/user-attachments/assets/752d6811-7b80-433d-8a04-2a16f2095f70" />
+<br><figcaption><b>Figure 5:</b> First baroclinic Rossby radius (km) </figcaption>
+
 ### Background error Quality Control
 
 We use the ROMS background error quality control (BGQC) method to screen out errant observations that have not been flagged by the observing systems directly. Where the difference between a new observation and the prior forecast is more than a few standard deviations of the climatological mesoscale variance, the observation is flagged
