@@ -161,9 +161,9 @@ td
 
 Observation type and platform | Source | Sampling frequency       and resolution
 -- | -- | --
-Infrared SST: ACSPO v2.80 L3S Dataset LEO   (NOAA       JPSS/VIIRS  & METOP AVHRR) | NASA PO.DAAC DataSet   IDs:      L3S_LEO_AM/PM-STAR-v2.80    ABI_G16-STAR-L3C-v2.70 | 0.02o (2-km);   4 per day (AM/PM       ascending and descending)
-Infrared SST: GOES-16 ABI L3C SST v2.70 | 0.02o (2-km); hourly
-Microwave SST: AMSR2 L3U v8.2 | AMSR2-REMSS-L3U-v8.2 | 0.25o   daily
+Infrared SST: ACSPO v2.80 L3S Dataset LEO   (NOAA       JPSS/VIIRS  & METOP AVHRR) | NASA PO.DAAC DataSet   IDs:      L3S_LEO_AM/PM-STAR-v2.80    ABI_G16-STAR-L3C-v2.70 | 0.02<sup>o</sup> (2-km);   4 per day (AM/PM       ascending and descending)
+Infrared SST: GOES-16 ABI L3C SST v2.70 | 0.02<sup>o</sup> (2-km); hourly
+Microwave SST: AMSR2 L3U v8.2 | AMSR2-REMSS-L3U-v8.2 | 0.25<sup>o</sup>   daily
 SSHA: Satellite altimeters: Sentinel-3a/b,   S-6/MF with coastal corrections, [Jason-3, AltiKa, CryoSat], SWOT | Radar Altimeter Database       System rads.tudelft.nl | ~numerous passes per cycle;       7 km along-track
 In situ T,S: Coriolis Ocean Dataset for   Reanalysis (CORA) Argo, gliders, XBT, drifters, vessel CTD DataSet ID; INSITU_GLO_PHY_TS_DISCRETE_MY_013_001 | Copernicus EU |  
 eMOLT Fishing Fleet and fixed gear bottom   temperatures | Comm. Fisheries Res.   Found. | ~ 300 obs. per week
