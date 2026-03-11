@@ -14,6 +14,8 @@ The meteorological forcing data are marine boundary layer conditions (air temper
 <img width="354" height="288" alt="image" src="https://github.com/user-attachments/assets/d38ccae7-d331-49fd-948e-3485207fa79b" />
 <br><figcaption><b>Figure 2:</b> National Weather Service operational meteorological model domains</figcaption>
 
+### Jerlov water type
+
 ### Boundary conditions
 
 Sub-tidal frequency open boundary conditions are drawn from the Copernicus Marine Service Global Ocean Physics Analysis and Forecast (Figure 3) (version GLOBAL_ANALYSISFORECAST_PHY_001_024) that assimilates, via a reduced order Kalman filter, temperature and salinity (from profiling floats), satellite sea surface temperature (the ODYSSEA L3S analysis), satellite sea level (AVISO gridded anomalies plus CNES MDT), and World Ocean Atlas (WOA) climatology (below 2000 m). A 10-day forecast is available at 1/12<sup>o</sup> longitude/latitude resolution and 50 vertical layers, updated weekly. The Copernicus model does not include tides, so the data are augmented by boundary harmonic barotropic tidal forcing from the Oregon State University TPXO analysis that supports the NOAA/NASA altimeter missions (Egbert and Erofeeva, 2002). Twelve harmonic constituents are used, adjusted for the 18.6-year nodal cycle. Luni-solar gravitational tide generating forces for 7 constituents are imposed in the ECCOFS domain interior.
