@@ -196,8 +196,6 @@ eMOLT Fishing Fleet and fixed gear bottom temperatures
  [Comm. Fisheries Res. Found.](https://erddap.ondeckdata.com/erddap/tabledap)
  ~ 300 obs. per week
 
-
-
 Until evaluation and experimentation with the new observation operators is concluded, along-track altimeter SSHA data is being assimilated as instantaneous observations using the standard ROMS 4D-Var observation operator, but with repetition of the data at 30-min intervals in the 2 hours prior to and following the nominal observation time, which is a crude approximation to the correctly formulated time-average operator. The assimilation of satellite SSS data also awaits evaluation of the joint space and time averaging operators. 
 
 Prior experience with assimilation of hourly HF-radar vectors currents has shown relatively little impact of these observations on analysis skill. We have attributed this to the signal at high frequencies being dominated by tides and the immediate response to winds, which ROMS captures well already due to the careful configuration of grid, coastline and bathymetry, and the accurate high-resolution meteorological forcing from NWS products. Where we anticipate HF-radar currents can offer new information to the 4D-Var state estimate is in the subinertial frequency weather band with timescales longer than 1 day out to 3 days, which are unconstrained by altimetry. The plan for ECCOFS HR-radar DA is to preprocess the hourly HRFnet total currents into 24-hour or 36-hour averages at their native 6-km resolution and assimilate with the time-average operator. This is a topic of active experimentation by the ECCOFS team. 
