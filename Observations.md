@@ -185,6 +185,4 @@ The typical number of observations available for assimilation is shown in Figure
 <img width="309" height="216" alt="image" src="https://github.com/user-attachments/assets/960b0798-6c46-4278-b18f-ee27a31159d5" />
 <img width="272" height="216" alt="image" src="https://github.com/user-attachments/assets/d04c1482-7977-4224-9561-0eca0a9ef15c" />
 <img width="310" height="216" alt="image" src="https://github.com/user-attachments/assets/7eb1e52b-85b4-4176-9833-0ef985944be8" />
-<br><figcaption><b>Figure 7. Left: Altimeter satellite tracks and in situ observations locations during 3 days centered on July 6, 2025. Center: Number of observations per day in the model domain. Right: Number of in situ observations in 35 days, by depth. </figcaption>
-
-
+<br><figcaption><b>Figure 7:</b> Left: Altimeter satellite tracks and in situ observations locations during 3 days centered on July 6, 2025. Center: Number of observations per day in the model domain. Right: Number of in situ observations in 35 days, by depth.</figcaption>
