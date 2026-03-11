@@ -10,7 +10,7 @@ The ECCOFS model domain is shown in Figure 1. The forecast model grid has unifor
 
 
 <figure>
-  <img width="1024" alt="image" src="https://github.com/user-attachments/assets/e99d23af-bbf2-46ad-a143-f7096d9e792f"/><br>
+  <img width="341" height="288" alt="image" src="https://github.com/user-attachments/assets/5e28977a-8f5e-4aa4-96f1-0772c52a1488" /><br>
   <figcaption><b>Figure 1:</b> ECCOFS model domain</figcaption>
 </figure>
 
