@@ -182,4 +182,9 @@ Prior experience with assimilation of hourly HF-radar vectors currents has shown
 
 The typical number of observations available for assimilation is shown in Figure 7. The left panel shows satellite altimeter tracks and in situ observations locations (principally Argo profiling floats) during a 3-day interval centered on July 6, 2025. The center panel is the number of observations per day in the entire ECCOFS domain for satellite SSHA and SST, and in situ temperature and salinity. The right panel indicates the number of in situ observations per month aggregated by depth. These are dominated by Argo profiles to 2000 m, but augmented by a substantial volume of glider data in the upper water column (note the log scale for observation count). 
 
+<img width="309" height="216" alt="image" src="https://github.com/user-attachments/assets/960b0798-6c46-4278-b18f-ee27a31159d5" />
+<img width="272" height="216" alt="image" src="https://github.com/user-attachments/assets/d04c1482-7977-4224-9561-0eca0a9ef15c" />
+<img width="310" height="216" alt="image" src="https://github.com/user-attachments/assets/7eb1e52b-85b4-4176-9833-0ef985944be8" />
+
+Figure 7. Left: Altimeter satellite tracks and in situ observations locations during 3 days centered on July 6, 2025. Center: Number of observations per day in the model domain. Right: Number of in situ observations in 35 days, by depth. 
 
