@@ -174,27 +174,7 @@ eMOLT Fishing Fleet and fixed gear bottom   temperatures | Comm. Fisheries Res. 
 </body>
 
 </html>
-Observation type and platform
- Source
- Sampling frequency   and resolution
- Infrared SST: ACSPO v2.80 L3S Dataset LEO (NOAA   JPSS/VIIRS  & METOP AVHRR)
- NASA PO.DAAC DataSet IDs:  L3S_LEO_AM/PM-STAR-v2.80
- ABI_G16-STAR-L3C-v2.70
- 0.02o (2-km); 4 per day (AM/PM   ascending and descending)
- Infrared SST: GOES-16 ABI L3C SST v2.70
- 0.02o (2-km); hourly
- Microwave SST: AMSR2 L3U v8.2
- AMSR2-REMSS-L3U-v8.2
- 0.25o daily
- SSHA: Satellite altimeters: Sentinel-3a/b, S-6/MF with coastal corrections, [Jason-3, AltiKa, CryoSat], SWOT
- Radar Altimeter Database   System [rads.tudelft.nl](http://rads.tudelft.nl/rads/rads.shtml)
- ~numerous passes per cycle;   7 km along-track
- In situ T,S: Coriolis Ocean Dataset for Reanalysis (CORA) Argo, gliders, XBT, drifters, vessel CTD DataSet ID; INSITU_GLO_PHY_TS_DISCRETE_MY_013_001
- Copernicus EU
- 
-eMOLT Fishing Fleet and fixed gear bottom temperatures
- [Comm. Fisheries Res. Found.](https://erddap.ondeckdata.com/erddap/tabledap)
- ~ 300 obs. per week
+
 
 Until evaluation and experimentation with the new observation operators is concluded, along-track altimeter SSHA data is being assimilated as instantaneous observations using the standard ROMS 4D-Var observation operator, but with repetition of the data at 30-min intervals in the 2 hours prior to and following the nominal observation time, which is a crude approximation to the correctly formulated time-average operator. The assimilation of satellite SSS data also awaits evaluation of the joint space and time averaging operators. 
 
