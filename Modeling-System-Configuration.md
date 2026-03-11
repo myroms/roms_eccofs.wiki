@@ -46,6 +46,6 @@ We have developed an implicit solver for the diffusion operator that allows for 
 
 ### Background error Quality Control
 
-We use the ROMS background error quality control (BGQC) method to screen out errant observations that have not been flagged by the observing systems directly. Where the difference between a new observation and the prior forecast is more than a few standard deviations of the climatological mesoscale variance, the observation is flagged
+We use the ROMS background error quality control (BGQC) method to screen out errant observations that have not been flagged by the observing systems directly. Where the difference between a new observation and the prior forecast is more than a few standard deviations of the climatological mesoscale variance, the observation is flagged and excluded from assimilation. 
 
 
