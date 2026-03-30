@@ -2,9 +2,18 @@
 
 ### Domain and Bathymetry
 
+<table align="right" border-width="0px !important">
+  <tr border-width="0px !important">
+    <td border-width="0px !important">
+      <img align="right" width="341" height="288" alt="image" src="https://github.com/user-attachments/assets/5e28977a-8f5e-4aa4-96f1-0772c52a1488" />
+      <br>
+      <p align="center"> <b>Figure 1:</b> ECCOFS model domain </p>
+    </td>
+  </tr>
+</table>
 The ECCOFS model domain is shown in Figure 1. The forecast model grid has uniform resolution of 3 km in a Lambert Conformal Projection. The bathymetry is adapted from GEBCO (2023), with selected edits to achieve stability of the ROMS model in regions of complex or steep topography, and at the perimeter to match the bathymetry of the Copernicus ocean forecast system that sets the open boundary conditions. ROMS uses a bathymetry-following, vertically stretched coordinate system that in ECCOFS is configured with 50 levels, giving near-surface vertical resolution of 0.1 m, 1.5 m and 5 m in water depths of 5 m, 100 m, 5000 m, respectively. 
-<img width="341" height="288" alt="image" src="https://github.com/user-attachments/assets/5e28977a-8f5e-4aa4-96f1-0772c52a1488" />
-<br><figcaption><b>Figure 1:</b> ECCOFS model domain</figcaption>
+
+
 
 ### Meteorological forcing
 
