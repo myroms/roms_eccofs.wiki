@@ -1,7 +1,6 @@
 ## Forward Model and Forcing
 
 ### Domain and Bathymetry
-
 <table align="right" border-width="0px !important">
   <tr border-width="0px !important">
     <td border-width="0px !important">
@@ -17,7 +16,12 @@ The ECCOFS model domain is shown in Figure 1. The forecast model grid has unifor
 
 ### Meteorological forcing
 
+
 The meteorological forcing data are marine boundary layer conditions (air temperature, humidity, pressure), net shortwave radiation, and downward longwave radiation at 1-hourly intervals from the NWS High Resolution Rapid Refresh (HRRR) 4-km, 48-hour forecast for the northwest Atlantic Ocean, Gulf of Mexico and western Caribbean Sea. The HRRR domain is indicated by the green grid outline in Figure 2. In regions beyond the HRRR domain, and in forecast days 3 to 5, the NWS GFS (Global Forecast System) forecast is adopted. The data are accessed daily from the AWS Open Data Registry. ROMS computes air-sea fluxes of heat and momentum from the marine boundary data and ocean temperature using the COARE3.5 bulk fluxes algorithm (Edson et al. 2013).
+
+
+
+
 
 <img width="354" height="288" alt="image" src="https://github.com/user-attachments/assets/d38ccae7-d331-49fd-948e-3485207fa79b" />
 <br><figcaption><b>Figure 2:</b> National Weather Service operational meteorological model domains</figcaption>
