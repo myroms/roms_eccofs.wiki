@@ -54,9 +54,40 @@ However, experience with WCOFS Ð whose domain is only one fourth the size of EC
 
 ### Background error covariance
 
-ROMS presently models the Background (BG) error covariance (the approximate assumed error in the prior analysis) via a mono-variate explicit pseudo-heat diffusion operator following Weaver and Courtier (2001). This effectively smooths the implicit flow-dependent covariance between state variables embodied in the TL/AD model inner loops. However, no single length scale is appropriate throughout the full model domain. Assuming that the BG covariance scale is proportional to the first baroclinic Rossby radius, Figure 6 shows how much this scale varies within the ECCOFS domain from some 90 km in the low latitude Caribbean Sea to 10 km or less on broad continental shelves.
+The background-error covariance matrix **B**, associated with the control vector in data assimilation, is computationally prohibitive to calculate and store. However, direct access to the entire matrix is unnecessary, as its spreading and smoothing effects can be effectively simulated using spatial convolution operators. In **ROMS**, the **B** matrix is factorized according to Weaver and Courtier (2001) as follows:
 
-We have developed an implicit solver for the diffusion operator that allows for a spatially dependent length scale, and are experimenting with scaling the BG error smoothing in proportion to the local Rossby radius.
+$$ \boldsymbol{B = K_{b} \Sigma C \Sigma{^T} {K_{b}}^{T}} $$
+
+Here, $\boldsymbol{K_b}$ represents the balanced components of the background error, $\boldsymbol{\Sigma}$ denotes the diagonal matrix of standard deviations, and $\boldsymbol{C}$ is the correlation matrix.
+
+Spreading is commonly modeled using pseudo-diffusion operators in the spatial correlation space, as outlined by Weaver and Coutier (2001), Weaver and Mirouze (2013), and Weaver et al. (2016, 2018). In these models, the diffusion coefficient, $\kappa$, is proportional to the square of the correlation length scale, $L^2$, as follows:
+
+$$ {\delta\eta\over\delta{s}} - \nabla(\kappa\nabla\eta) = 0$$
+
+In this equation, $s$ denotes a dimensionless pseudo-time and $\kappa > 0$ is a diffusion coefficient with units of length squared (Daley, 1992). According to Weaver and Mirouze (2013), **explicit** solutions approximate Gaussian correlation functions, whereas **implicit** solutions encompass a wider class of Matérn correlation functions, described by: 
+
+$$ C_{d}(r) = {{2^{1-\nu}}\over{\Gamma(\nu)}} {\left({{r}\over{L}}\right)^{\nu}} {K_{\nu}} \left({{r}\over{L}}\right) $$
+
+where $L$ is a length scale parameter, $\Gamma(\nu)$ is a gamma function, $K_{\nu}$ is the modified Bessel function of the
+2nd kind of order $\nu$, and $r$ is the distance between two points.  The discretized two-dimensional, **implicit** diffusion equation after $M$ iterations is expressed as:
+
+$$ {\eta(x,y,0)} = {{\left( 1 - \nabla\kappa\nabla\right)}^{M}} {\eta(x,y,M)} $$
+
+The solutions are related to the Matérn function by $M = \nu + d/2$, where $d$ denotes the spatial dimension, with $d=2$ in the two-dimensional case and $\kappa = {L^2}$.  The Daley (1992) length scale, $D = {\left( -d /{\nabla^2} {C_d} {|_{r=0}}\right) ^{1/2}}$, is commonly used to characterize the scale of the correlation function. For **isotropic** correlation functions (where $\kappa$ is constant), ${D^2} = (2M-d-2)\kappa$ establishes the relationship between the Daley length scale and the scale factor $L = {\kappa^{1/2}}$.  For **anisotropic** correlations, $\boldsymbol{\kappa}$ is a diffusion tensor, and a Daley tensor $\boldsymbol{D}$ is defined as $\boldsymbol{D} = (2M-d-2) \boldsymbol{\kappa}$, with the elements of $\boldsymbol{D}$ representing squared length scales.
+
+A square root factorization of the correlation matrix $\boldsymbol{C}$ is employed to maintain symmetry despite rounding errors,
+
+$$ \boldsymbol{ C = \Lambda {\mathcal{L}^{1/2}} {W^{-1}} {\mathcal{L}^{T/2}} \Lambda } $$
+
+In this context, $\boldsymbol{\Lambda}$ is a diagonal matrix of the normalization factors ensuring that $\boldsymbol{C}$ ranges $\pm 1$, $\boldsymbol{\mathcal{L}}$ represents the matrix obtained by solving the linearized diffusion operator, and $\boldsymbol{W}$ is a diagonal matrix corresponding to the grid cell area or volume. For two-dimensional correlation functions in **ROMS**, $M$ must be **even** and **greater** than two, due to square-root convolutions that iterate for only **half** $M$ steps in the tangent linear $\boldsymbol{\mathcal{L}^{1/2}}$ and adjoint $\boldsymbol{\mathcal{L}^{T/2}}$ diffusion operators. For $M\geq 10$, the correlation function approaches a Gaussian (asymptotic limit) and matches the **explicit** solution of the diffusion equation, which is the current default model for **B** in **ROMS**.
+
+Within **ROMS**, **B** can be represented using either a multi-scale or a mono-scale approach. The multi-scale formulation expresses **B** as a linear combination of distinct spatial scales, enabling the representation of both broad structures and fine-scale features, and reducing scale aliasing in the data assimilation cost function (Weaver et al., 2016). In contrast, the mono-scale formulation employs a single scale. The multi-scale approach employs an **implicit** horizontal pseudo-diffusion operator, implemented via a Lanczos formulation of the Conjugate Gradient (**CG**) and Chebyshev Iterations (**CI**) solvers, whereas the mono-scale default method employs an **explicit** horizontal algorithm. The **CG** solver computes the Ritz extrema eigenvalues required by the **CI** algorithm, which remain invariant for a fixed application grid and a given value of $\kappa$. Consequently, estimates can be precomputed and stored. The **CG** algorithm is initialized with random vectors when computing the computationally intensive normalization factors, $\boldsymbol{\Lambda}$. Error correlations are treated as separable in the horizontal and vertical directions. The vertical diffusion operator remains **implicit** in both approaches. The multi-scale algorithm is activated using the **MULTI_SCALE_B** option.
+
+The multi-scale concept, represented as $\boldsymbol{B = \sum_{i}^{ns} {W_i} {B_i}}$, involves a weighted sum of $\boldsymbol{B_i}$ values across multiple $\boldsymbol{ns}$ scales. In practice, two or more different scales are combined. The weight coefficients are required to sum to unity, $\boldsymbol{\sum_{i}^{ns} {W_i}= 1}$.
+
+An advantage of the implicit, horizontal multi-scale operator is its ability to accommodate spatially varying correlation length scales for the $\kappa$-diffusion coefficient tensor. A horizontal map of isotropic or anisotropic correlations can be specified and imported from an input NetCDF file when the **NONUNIFORM_SCALES** option is activated.
+
+For ECCOFS, we are experimenting with scaling the **B** spreading and smoothing in proportion to the local Rossby radius.
 
 <img width="389" height="288" alt="image" src="https://github.com/user-attachments/assets/752d6811-7b80-433d-8a04-2a16f2095f70" />
 <br><figcaption><b>Figure 6:</b> First baroclinic Rossby radius (km) </figcaption>
