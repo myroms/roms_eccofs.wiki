@@ -6,15 +6,17 @@ The control variables of the assimilation are the initial conditions (at day 0 m
 
 ## Forecast and Analysis Outputs
 
-History files
-
-Averages files
-
-Quicksave files 
-
 ### Browse products at Fathom Science
 
-The web service https://eccofs.fathomscience.com presents a rolling display of the latest 5-day forecast.  
+The web service https://eccofs.fathomscience.com presents a rolling display of the latest data assimilative analysis and 5-day forecast.  
+
+### Outputs in AWS Registry of Open Data
+
+Outputs from the data assimilative real-time system operated by the ECCOFs group are archived by NOAA's Open Data Dissemination (NODD) program in the AWS Registry of Open Data at https://registry.opendata.aws/noaa-nos-eccofs. The outputs are organized in three collections: 
+
+* Avg: Daily averages, centered on 12:00 UTC, of all ocean state variables (sea level and 3-D velocity, temperature and salinity), plus net air-sea fluxes of heat and momentum (i.e., wind stress), on the ROMS native horizontal grid at all vertical s-levels. 
+* His: Once daily snapshots (ROMS "History" files) at 00:00 UTC of the ocean state variables (sea level and 3-D velocity, temperature and salinity) and fluxes on the ROMS native horizontal grid at all vertical s-levels. 
+* Qck: 2-hourly snapshots (ROMS "Quicksave" files) of 2-D variables sea level, depth-averaged velocity (ROMS ubar, vbar), sea surface temperature and sea surface salinity on the ROMS native horizontal grid, plus additional 2-D fields of velocity, temperature and salinity at depths of 2 m, 50 m, and 100 m.
 
 ### Results
 
