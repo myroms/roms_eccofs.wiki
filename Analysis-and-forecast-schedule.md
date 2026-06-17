@@ -12,13 +12,16 @@ The web service https://eccofs.fathomscience.com presents a rolling display of t
 
 ### Outputs in AWS Registry of Open Data
 
-Outputs from the data assimilative real-time system operated by the ECCOFs group are archived by NOAA's Open Data Dissemination (NODD) program in the AWS Registry of Open Data at https://registry.opendata.aws/noaa-nos-eccofs. The outputs are organized in three collections: 
+Outputs from the data assimilative real-time system operated by the ECCOFS group are archived by NOAA's Open Data Dissemination (NODD) program in the AWS Registry of Open Data at https://registry.opendata.aws/noaa-nos-eccofs. The outputs are organized in three collections: 
 
-* **Avg**: Daily averages, centered on 12:00 UTC, of all ocean state variables (sea level and 3-D velocity, temperature and salinity), plus net air-sea fluxes of heat and momentum (i.e., wind stress), on the ROMS native horizontal grid at all vertical s-levels. 
-* **His**: Once daily snapshots (ROMS "History" files) at 00:00 UTC of the ocean state variables (sea level and 3-D velocity, temperature and salinity) and fluxes on the ROMS native horizontal grid at all vertical s-levels. 
-* **Qck**: 2-hourly snapshots (ROMS "Quicksave" files) of 2-D variables sea level, depth-averaged velocity (ROMS ubar, vbar), sea surface temperature and sea surface salinity on the ROMS native horizontal grid, plus additional 2-D fields of velocity, temperature and salinity at depths of 2 m, 50 m, and 100 m.
+* **AVG**: Daily averages, centered on 12:00 UTC, of all ocean state variables (sea level and 3-D velocity, temperature and salinity), plus net air-sea fluxes of heat and momentum (i.e., wind stress), on the ROMS native horizontal grid at all vertical s-levels. 
+* **HIS**: Once daily snapshots (ROMS "History" files) at 00:00 UTC of the ocean state variables (sea level and 3-D velocity, temperature and salinity) and fluxes on the ROMS native horizontal grid at all vertical s-levels. 
+* **QCK**: 2-hourly snapshots (ROMS "Quicksave" files) of 2-D variables sea level, depth-averaged velocity (ROMS ubar, vbar), sea surface temperature and sea surface salinity on the ROMS native horizontal grid, plus additional 2-D fields of velocity, temperature and salinity at depths of 2 m, 50 m, and 100 m.
 
-Within the **avg** and **his** collections, the date string encoded in the file name is the start date of the 3-day data assimilation analysis. Filename suffices 0001, 0002 and 0003 denote the 3 days of assimilation _analysis_, whereas suffices 0004 through 0007 denote the 5 days of _forecast_ initialized from the end state of the named analysis cycle. Each file has one day of output. 
+Within the **AVG** and **HIS** collections, the date string encoded in the file name is the start date of the 3-day data assimilation analysis. Filename suffices 0001, 0002 and 0003 denote the 3 days of assimilation _analysis_, whereas suffices 0004 through 0008 denote the 5 days of _forecast_ initialized from the end state of the named analysis cycle. Each file has one day of output. 
+
+For example, on June 15, 2026, observations for the preceding 3 days **June 12**, 13 and 14, will be assimilated and files for this cycle will be denoted eccofs_avg_20260612_000[1,2,3].nc. File eccofs_avg_20260612_0004.nc will be the forecast for June 15, while the subsequent files eccofs_avg_**20260612**_000[5,6,7,8].nc will be the forecasts for June 16, 17, 18 and 19, respectively. In all cases, the **_ocean_time_** variable in each file can be interrogated to determine the correct time coordinate the foe the data in that file. 
+
 
 ### Results
 
