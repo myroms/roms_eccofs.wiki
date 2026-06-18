@@ -10,6 +10,7 @@
     </td>
   </tr>
 </table>
+
 The ECCOFS model domain is shown in Figure 1. The forecast model grid has uniform resolution of 3 km in a Lambert Conformal Projection. The bathymetry is adapted from GEBCO (2023), with selected edits to achieve stability of the ROMS model in regions of complex or steep topography, and at the perimeter to match the bathymetry of the Copernicus ocean forecast system that sets the open boundary conditions. ROMS uses a bathymetry-following, vertically stretched coordinate system that in ECCOFS is configured with 50 levels, giving near-surface vertical resolution of 0.1 m, 1.5 m and 5 m in water depths of 5 m, 100 m, 5000 m, respectively. 
 
 ### Meteorological forcing
@@ -26,15 +27,12 @@ The ROMS Wtype parameter selects amongst a set of coefficients that define the d
 We have adopted a spatially varying classification of water type based on the diffuse attention coefficient at 490 nm (Kd490) computed from 10 years (2008-2017) of monthly mean VIIRS satellite imagery computed by Melin et al. (2026). The classification follows the approach of Mirabal et al. (2025), with two adjustments in shallow coastal regions:
 
 * ECCOFS team experience with inner shelf modeling finds that Jerlov III turbid coastal waters (ROMS Wtype = 5) are better treated as Jerlov II (ROMS Wtype 4) in models of the resolution used here. Accordingly, where the conversion of Kd490 to Jerlov water type (Mirabel's Table S2) indicates Jerlov III (ROMS Wtype 5) these regions are set to Jerlov II coastal ocean transition waters (ROMS wtype 4). This principally affects the estuaries of the northeast and the Texas-Louisiana shelf.
-* In tropical island reef environments adjacent to very clear oligotrophic waters, standard blue-green ratio algorithms for Kd490 are upset by seafloor reflection from bright carbonate sediments that is misinterpretted as water column scattering by suspended matter (Reichstetter et al. 2015). Accordingly, in coastal Bahamas, Cuba, Jamaica, Hispaniola and Puerto Rico, Kd490 derived Jerlov III and II (ROMS Wtype 5 and 4) are set Jerlov IB offshore waters (Wtype 3), and Jerlov IB is set to Jerlov IA open ocean, low productivity waters (ROMS Wtype 2).  
+* In tropical island reef environments adjacent to very clear oligotrophic waters, standard blue-green ratio algorithms for Kd490 are upset by seafloor reflection from bright carbonate sediments that is misinterpretted as water column scattering by suspended matter (Reichstetter et al. 2015). Accordingly, in coastal Bahamas, Cuba, Jamaica, Hispaniola and Puerto Rico, Kd490 derived Jerlov III and II (ROMS Wtype 5 and 4) are set Jerlov IB offshore waters (Wtype 3), and Jerlov IB is set to Jerlov IA open ocean, low productivity waters (ROMS Wtype 2). The resulting map of ROMS water type classification is shown below. 
 
-The resulting map of ROMS water type classification is shown below. 
-
-
-
-
-
-
+<img width="341" height="282" alt="image" src="https://github.com/user-attachments/assets/f89c49d8-0fac-4bfe-a0f7-edec820e928b" />
+<br><figcaption><b>Figure 2:</b> 
+Jerlov WTYPE based on decade 2008-2017 mean VIIRS Kd490 from Melin, F., 2026, doi: 10.2905/JRC.0JEA4HR, matched to water type classification validated for Gulf of Mexico by Mirabel et al., 2025, https://doi.org/10.1016/j.rsase.2025.101695, with coastal modifications.
+</figcaption>
 
 ### Boundary conditions
 
