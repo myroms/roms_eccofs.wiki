@@ -27,25 +27,25 @@ The ROMS Wtype parameter selects amongst a set of coefficients that define the d
 We have adopted a spatially varying classification of water type based on the diffuse attention coefficient at 490 nm (Kd490) computed from 10 years (2008-2017) of monthly mean VIIRS satellite imagery computed by Melin et al. (2026). The classification follows the approach of Mirabal et al. (2025), with two adjustments in shallow coastal regions:
 
 * ECCOFS team experience with inner shelf modeling finds that Jerlov III turbid coastal waters (ROMS Wtype = 5) are better treated as Jerlov II (ROMS Wtype 4) in models of the resolution used here. Accordingly, where the conversion of Kd490 to Jerlov water type (Mirabel's Table S2) indicates Jerlov III (ROMS Wtype 5) these regions are set to Jerlov II coastal ocean transition waters (ROMS wtype 4). This principally affects the estuaries of the northeast and the Texas-Louisiana shelf.
-* In tropical island reef environments adjacent to very clear oligotrophic waters, standard blue-green ratio algorithms for Kd490 are upset by seafloor reflection from bright carbonate sediments that is misinterpretted as water column scattering by suspended matter (Reichstetter et al. 2015). Accordingly, in coastal Bahamas, Cuba, Jamaica, Hispaniola and Puerto Rico, Kd490 derived Jerlov III and II (ROMS Wtype 5 and 4) are set Jerlov IB offshore waters (Wtype 3), and Jerlov IB is set to Jerlov IA open ocean, low productivity waters (ROMS Wtype 2). The resulting map of ROMS water type classification is shown below. 
+* In tropical island reef environments adjacent to very clear oligotrophic waters, standard blue-green ratio algorithms for Kd490 are upset by seafloor reflection from bright carbonate sediments that is misinterpretted as water column scattering by suspended matter (Reichstetter et al. 2015). Accordingly, in coastal Bahamas, Cuba, Jamaica, Hispaniola and Puerto Rico, Kd490 derived Jerlov III and II (ROMS Wtype 5 and 4) are set Jerlov IB offshore waters (Wtype 3), and Jerlov IB is set to Jerlov IA open ocean, low productivity waters (ROMS Wtype 2). The resulting map of ROMS water type classification is shown below.
 
 <img width="341" height="282" alt="image" src="https://github.com/user-attachments/assets/f89c49d8-0fac-4bfe-a0f7-edec820e928b" />
-<br><figcaption><b>Figure 2:</b> 
+<br><figcaption><b>Figure 3:</b> 
 Jerlov WTYPE based on decade 2008-2017 mean VIIRS Kd490 from Melin, F., 2026, doi: 10.2905/JRC.0JEA4HR, matched to water type classification validated for Gulf of Mexico by Mirabel et al., 2025, https://doi.org/10.1016/j.rsase.2025.101695, with coastal modifications.
 </figcaption>
 
 ### Boundary conditions
 
-Sub-tidal frequency open boundary conditions are drawn from the Copernicus Marine Service Global Ocean Physics Analysis and Forecast (Figure 3) (version GLOBAL_ANALYSISFORECAST_PHY_001_024) that assimilates, via a reduced order Kalman filter, temperature and salinity (from profiling floats), satellite sea surface temperature (the ODYSSEA L3S analysis), satellite sea level (AVISO gridded anomalies plus CNES MDT), and World Ocean Atlas (WOA) climatology (below 2000 m). A 10-day forecast is available at 1/12<sup>o</sup> longitude/latitude resolution and 50 vertical layers, updated weekly. The Copernicus model does not include tides, so the data are augmented by boundary harmonic barotropic tidal forcing from the Oregon State University TPXO analysis that supports the NOAA/NASA altimeter missions (Egbert and Erofeeva, 2002). Twelve harmonic constituents are used, adjusted for the 18.6-year nodal cycle. Luni-solar gravitational tide generating forces for 7 constituents are imposed in the ECCOFS domain interior.
+Sub-tidal frequency open boundary conditions are drawn from the Copernicus Marine Service Global Ocean Physics Analysis and Forecast (Figure 4) (version GLOBAL_ANALYSISFORECAST_PHY_001_024) that assimilates, via a reduced order Kalman filter, temperature and salinity (from profiling floats), satellite sea surface temperature (the ODYSSEA L3S analysis), satellite sea level (AVISO gridded anomalies plus CNES MDT), and World Ocean Atlas (WOA) climatology (below 2000 m). A 10-day forecast is available at 1/12<sup>o</sup> longitude/latitude resolution and 50 vertical layers, updated weekly. The Copernicus model does not include tides, so the data are augmented by boundary harmonic barotropic tidal forcing from the Oregon State University TPXO analysis that supports the NOAA/NASA altimeter missions (Egbert and Erofeeva, 2002). Twelve harmonic constituents are used, adjusted for the 18.6-year nodal cycle. Luni-solar gravitational tide generating forces for 7 constituents are imposed in the ECCOFS domain interior.
 
 <img width="460" height="288" alt="image" src="https://github.com/user-attachments/assets/ed62ff95-d66d-4924-96a2-5a8abce02c78" />
-<br><figcaption><b>Figure 3:</b> Copernicus Marine Service Global Ocean Physics Analysis and Forecast</figcaption>
+<br><figcaption><b>Figure 4:</b> Copernicus Marine Service Global Ocean Physics Analysis and Forecast</figcaption>
 
 ### Rivers
-Daily average forecast river discharge data are provided by the Global Flood Awareness System (GloFAS) river routing model applied to ECMWF global precipitation (Harrigan et al. 2020). GloFAS points with annual mean discharge exceeding 50 m<sup>3</sup> s<sup>-1</sup> were configured as river point sources for ECCOFS (Figure 4).
+Daily average forecast river discharge data are provided by the Global Flood Awareness System (GloFAS) river routing model applied to ECMWF global precipitation (Harrigan et al. 2020). GloFAS points with annual mean discharge exceeding 50 m<sup>3</sup> s<sup>-1</sup> were configured as river point sources for ECCOFS (Figure 5).
 
 <img width="306" height="288" alt="image" src="https://github.com/user-attachments/assets/83ce7f54-b25c-4dff-aaa2-17fc40e2bc66" />
-<br><figcaption><b>Figure 4:</b> River point sources in ECCOFS selected from the GloFAS </figcaption>
+<br><figcaption><b>Figure 5:</b> River point sources in ECCOFS selected from the GloFAS </figcaption>
 
 ## Data assimilation methodology
 
@@ -53,10 +53,10 @@ Daily average forecast river discharge data are provided by the Global Flood Awa
 
 The objective for forecast model horizontal resolution was that it should be at least submesoscale admitting, which can be achieved with an approximately 3-km grid spacing because the first baroclinic Rossby radius is some 30 km or more throughout most of the model domain. A 3-km mesh is adequate for representing key topographic features of the ECCOFS coastal ocean principal islands and passages.
 
-However, experience with WCOFS Ð whose domain is only one fourth the size of ECCOFS Ð is that 3-km resolution is not feasible for real-time operational 4D-Var DA. Recognizing that oceanic conditions that can be meaningfully constrained by existing observing networks have length scales much greater than 3 km, we developed a Mixed Resolution assimilation approach wherein the ocean forecast is computed on the 3-km grid, but the iterations of the Tangent Linear (TL) and Adjoint (AD) model inner loops of 4D-Var are computed on a lower resolution (6-km) grid that demands much less time for execution. The resolutions of the respective grids in the region of The Bahamas islands are illustrated in Figure 5. The fine-to-coarse grid mapping is by simple decimation. Upon convergence of TL/AD iterations, the anomaly increments in ocean model state on the 6-km grid are smoothed on the scale of the background error covariance are interpolated to the 3-km grid (with extrapolation at the coast) to initialize the new nonlinear model forecast. Resolved ocean submesoscale features in the prior analysis are carried forward to the new forecast.
+However, experience with WCOFS Ð whose domain is only one fourth the size of ECCOFS Ð is that 3-km resolution is not feasible for real-time operational 4D-Var DA. Recognizing that oceanic conditions that can be meaningfully constrained by existing observing networks have length scales much greater than 3 km, we developed a Mixed Resolution assimilation approach wherein the ocean forecast is computed on the 3-km grid, but the iterations of the Tangent Linear (TL) and Adjoint (AD) model inner loops of 4D-Var are computed on a lower resolution (6-km) grid that demands much less time for execution. The resolutions of the respective grids in the region of The Bahamas islands are illustrated in Figure 6. The fine-to-coarse grid mapping is by simple decimation. Upon convergence of TL/AD iterations, the anomaly increments in ocean model state on the 6-km grid are smoothed on the scale of the background error covariance are interpolated to the 3-km grid (with extrapolation at the coast) to initialize the new nonlinear model forecast. Resolved ocean submesoscale features in the prior analysis are carried forward to the new forecast.
 
 <img width="684" height="288" alt="image" src="https://github.com/user-attachments/assets/85745a6f-f17c-4a3c-909e-e35f8b8b511d" />
-<br><figcaption><b>Figure 5:</b> Bathymetry and land-sea mask in The Bahamas region of the ECCOFS domain for, left: 6-km coarse grid used for 4D-Var inner loop iterations of the Tangent Linear and Adjoint Models, and right: 3-km fine resolution grid on which the nonlinear model forecast is computed. </figcaption>
+<br><figcaption><b>Figure 6:</b> Bathymetry and land-sea mask in The Bahamas region of the ECCOFS domain for, left: 6-km coarse grid used for 4D-Var inner loop iterations of the Tangent Linear and Adjoint Models, and right: 3-km fine resolution grid on which the nonlinear model forecast is computed. </figcaption>
 
 ### Background error covariance
 
@@ -96,7 +96,7 @@ An advantage of the implicit, horizontal multi-scale operator is its ability to 
 For ECCOFS, we are experimenting with scaling the **B** spreading and smoothing in proportion to the local Rossby radius.
 
 <img width="389" height="288" alt="image" src="https://github.com/user-attachments/assets/752d6811-7b80-433d-8a04-2a16f2095f70" />
-<br><figcaption><b>Figure 6:</b> First baroclinic Rossby radius (km) </figcaption>
+<br><figcaption><b>Figure 7:</b> First baroclinic Rossby radius (km) </figcaption>
 
 ### Background error Quality Control
 
