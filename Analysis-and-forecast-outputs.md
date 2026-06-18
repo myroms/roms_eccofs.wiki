@@ -42,8 +42,6 @@ For example, on 15 June 2026, observations for the preceding 3 days **June 12**,
 
 ### Results
 
-### Derived products
-
 ### Skill assessment
 
 ### Comparisons to other modeling systems
