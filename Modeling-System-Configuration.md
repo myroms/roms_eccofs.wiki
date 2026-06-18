@@ -12,21 +12,29 @@
 </table>
 The ECCOFS model domain is shown in Figure 1. The forecast model grid has uniform resolution of 3 km in a Lambert Conformal Projection. The bathymetry is adapted from GEBCO (2023), with selected edits to achieve stability of the ROMS model in regions of complex or steep topography, and at the perimeter to match the bathymetry of the Copernicus ocean forecast system that sets the open boundary conditions. ROMS uses a bathymetry-following, vertically stretched coordinate system that in ECCOFS is configured with 50 levels, giving near-surface vertical resolution of 0.1 m, 1.5 m and 5 m in water depths of 5 m, 100 m, 5000 m, respectively. 
 
-
-
 ### Meteorological forcing
 
-
 The meteorological forcing data are marine boundary layer conditions (air temperature, humidity, pressure), net shortwave radiation, and downward longwave radiation at 1-hourly intervals from the NWS High Resolution Rapid Refresh (HRRR) 4-km, 48-hour forecast for the northwest Atlantic Ocean, Gulf of Mexico and western Caribbean Sea. The HRRR domain is indicated by the green grid outline in Figure 2. In regions beyond the HRRR domain, and in forecast days 3 to 5, the NWS GFS (Global Forecast System) forecast is adopted. The data are accessed daily from the AWS Open Data Registry. ROMS computes air-sea fluxes of heat and momentum from the marine boundary data and ocean temperature using the COARE3.5 bulk fluxes algorithm (Edson et al. 2013).
-
-
-
-
 
 <img width="354" height="288" alt="image" src="https://github.com/user-attachments/assets/d38ccae7-d331-49fd-948e-3485207fa79b" />
 <br><figcaption><b>Figure 2:</b> National Weather Service operational meteorological model domains</figcaption>
 
-### Jerlov water type
+### Solar radiation absorption and Jerlov water type
+
+The ROMS Wtype parameter selects amongst a set of coefficients that define the double exponential profile for shortwave radiation absorption calculated by Paulson and Simpson's (1977) fit to the data of Jerlov (1976). (See https://www.myroms.org/wiki/Jwtype.)
+
+We have adopted a spatially varying classification of water type based on the diffuse attention coefficient at 490 nm (Kd490) computed from 10 years (2008-2017) of monthly mean VIIRS satellite imagery computed by Melin et al. (2026). The classification follows the approach of Mirabal et al. (2025), with two adjustments in shallow coastal regions:
+
+* ECCOFS team experience with inner shelf modeling finds that Jerlov III turbid coastal waters (ROMS Wtype = 5) are better treated as Jerlov II (ROMS Wtype 4) in models of the resolution used here. Accordingly, where the conversion of Kd490 to Jerlov water type (Mirabel's Table S2) indicates Jerlov III (ROMS Wtype 5) these regions are set to Jerlov II coastal ocean transition waters (ROMS wtype 4). This principally affects the estuaries of the northeast and the Texas-Louisiana shelf.
+* In tropical island reef environments adjacent to very clear oligotrophic waters, standard blue-green ratio algorithms for Kd490 are upset by seafloor reflection from bright carbonate sediments that is misinterpretted as water column scattering by suspended matter (Reichstetter et al. 2015). Accordingly, in coastal Bahamas, Cuba, Jamaica, Hispaniola and Puerto Rico, Kd490 derived Jerlov III and II (ROMS Wtype 5 and 4) are set Jerlov IB offshore waters (Wtype 3), and Jerlov IB is set to Jerlov IA open ocean, low productivity waters (ROMS Wtype 2).  
+
+The resulting map of ROMS water type classification is shown below. 
+
+
+
+
+
+
 
 ### Boundary conditions
 
