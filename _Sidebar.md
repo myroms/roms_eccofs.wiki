@@ -5,7 +5,7 @@
 * [[Observations]]
   * [Observation operators](Observations#Observation-operators)
   * [Observations assimilated](Observations#Observations-assimilated)
-* [[Analysis and forecast schedule and outputs]]
+* [[Analysis and forecast outputs]]
 * [[Meet the Team]]  
 * [[Contact]]  
 * [[References]]  
