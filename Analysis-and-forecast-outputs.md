@@ -12,11 +12,11 @@ The web service https://eccofs.fathomscience.com presents a rolling display of t
 
 ### Outputs in AWS Registry of Open Data
 
+**Please note**, we stress that the present pre-operational products are experimental and are the outcomes of a system still in active development. Nevertheless, we are making these results openly accessible to invite user feedback on the system skill and utility for applications.  
+
 Outputs from the data assimilative real-time system operated by the ECCOFS group are archived by NOAA's Open Data Dissemination (NODD) program in the AWS Registry of Open Data at https://registry.opendata.aws/noaa-nos-eccofs. 
 
-We stress that the present pre-operational products are experimental and are the outcomes of a system still in active development. Nevertheless, we are making these results openly accessible to invite user feedback on the system skill and utility for applications.  
-
-Outputs in the AWS Registry of Open Data are organized into three collections: 
+#### Output collections: 
 
 * **HIS: Once daily snapshots (ROMS "History" files) at 00:00 UTC**. All variables are on the ROMS native horizontal grid. For 3-D variables, outputs are given at all vertical s-levels. Horizontal velocities are in the ROMS curvilinear coordinate "xi,eta" directions.
   - Ocean state variables (sea level, depth-average and 3-D velocity, temperature and salinity)
@@ -36,9 +36,12 @@ Outputs in the AWS Registry of Open Data are organized into three collections:
   - sea surface temperature, salinity and velocity (eastward, northward)   
   - temperature, salinity and velocity (eastward, northward) at depths of 2 m, 50 m, and 100 m
 
-Within the **AVG** and **HIS** collections, the date string encoded in the file name is the start date of the 3-day data assimilation window over which the inner loops of the  4D-Var Tangent Linear (TLM) and Adjoint (ADM) models are iterated. Filename suffices 0001, 0002 and 0003 denote the 3 days of assimilation _analysis_, whereas suffices 0004 through 0008 denote the 5 days of _forecast_ initialized from the end state of the 3-day analysis cycle. Each file has one day of output. 
+#### File name schema:
 
-For example, on 15 June 2026, observations for the preceding 3 days **June 12**, 13 and 14, will be assimilated, and files for this cycle will be denoted eccofs_avg_20260612_000[1,2,3].nc. File eccofs_avg_20260612_0004.nc will be the forecast for June 15, the first day since analysis. Subsequent files eccofs_avg_**20260612**_000[5,6,7,8].nc will be the forecasts for June 16, 17, 18 and 19, respectively. In all cases, the **_ocean_time_** variable in each file can be interrogated to determine the correct time coordinate for the data in that file. 
+* In the **AVG** and **HIS** collections, the date string encoded in the file name is the start date of the 3-day data assimilation window over which the inner loops of the  4D-Var Tangent Linear (TLM) and Adjoint (ADM) models are iterated. Filename suffices 0001, 0002 and 0003 denote the 3 days of assimilation _analysis_, whereas suffices 0004 through 0008 denote the 5 days of _forecast_ initialized from the end state of the 3-day analysis cycle. Each file has one day of output. For example, on 15 June 2026, observations for the preceding 3 days **June 12**, 13 and 14, will be assimilated, and files for this cycle will be denoted eccofs_avg_20260612_000[1,2,3].nc. File eccofs_avg_20260612_0004.nc will be the forecast for June 15, the first day since analysis. Subsequent files eccofs_avg_**20260612**_000[5,6,7,8].nc will be the forecasts for June 16, 17, 18 and 19, respectively. In all cases, the **_ocean_time_** variable in each file can be interrogated to determine the correct time coordinate for the data in that file. 
+
+* In the **QCK** collections there is a single file for each cycle that includes both the 3 days of analysis and 5 days of forecast.
+
 
 ### Results
 
