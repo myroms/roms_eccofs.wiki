@@ -4,11 +4,11 @@ You can mention a person or [team](https://docs.github.com/en/organizations/orga
 
 ## Project Principal investigators
 
-John Wilkin
+John Wilkin 
 
-Andrew Moore
+Andrew Moore 
 
-Ruoying He
+Ruoying He  
 
 ## Partner institutions
 
