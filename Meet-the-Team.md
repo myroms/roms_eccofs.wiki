@@ -5,7 +5,9 @@ You can mention a person or [team](https://docs.github.com/en/organizations/orga
 ## Project Principal investigators
 
 John Wilkin
+
 Andrew Moore
+
 Ruoying He
 
 ## Partner institutions
@@ -13,23 +15,31 @@ Ruoying He
 ### Rutgers
 
 Youstina Elzahaby
+
 Hernan Arango
+
 Julia Levin
+
 Eli Hunter
 
 ### UC Santa Cruz
 
 Aryan Safaie
+
 Chris Edwards
 	
 ### Fathom Science
 
 Haibo Zong
+
 Michael Gray
       
 ### NOAA
 
 Alex Kurapov
-Bahram Kahrzei
+
+Bahram Khazaei
+
 AJ Kammerer
+
 Parisa Heidary
