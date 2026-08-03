@@ -1,4 +1,4 @@
-# Welcome to the ROMS' ECCOFS Wiki
+# Welcome to the East Coast Community Ocean Forecast System Wiki
  [Please Visit our Current Analysis and Forecast](https://eccofs.fathomscience.com/)
 
 <a href="https://github.com/user-attachments/assets/d015a5b4-fa01-4006-a01c-6d02fa67588f"><img width="1200" alt="eccofs_SST" src="https://github.com/user-attachments/assets/d015a5b4-fa01-4006-a01c-6d02fa67588f" /></a>
