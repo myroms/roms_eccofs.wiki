@@ -42,7 +42,11 @@ Outputs from the data assimilative real-time system operated by the ECCOFS group
 
 * In the **AVG** and **HIS** collections, the date string encoded in the file name is the start date of the 3-day data assimilation window over which the inner loops of the  4D-Var Tangent Linear (TLM) and Adjoint (ADM) models are iterated. Filename suffices 0001, 0002 and 0003 denote the 3 days of assimilation _analysis_, whereas suffices 0004 through 0008 denote the 5 days of _forecast_ initialized from the end state of the 3-day analysis cycle. Each file has one day of output. For example, on 15 June 2026, observations for the preceding 3 days **June 12**, 13 and 14, will be assimilated, and files for this cycle will be denoted eccofs_avg_20260612_000[1,2,3].nc. File eccofs_avg_20260612_0004.nc will be the forecast for June 15, the first day since analysis. Subsequent files eccofs_avg_**20260612**_000[5,6,7,8].nc will be the forecasts for June 16, 17, 18 and 19, respectively. In all cases, the **_ocean_time_** variable in each file can be interrogated to determine the correct time coordinate for the data in that file. 
 
-* In the **QCK** collections there is a single file for each cycle that includes both the 3 days of analysis and 5 days of forecast.
+* In the **QCK** and **STA** collections there is a single file for each cycle that includes both the 3 days of analysis and 5 days of forecast.
+
+#### Velocities 
+
+Note: ROMS velocities _u, v, ubar_ and _vbar_ are in the model native coordinates rotated with respect to earth coordinates (east, north) by the variable _angle(lon,lat)_ that is stored in the output files. The components are also on a staggered Arakawa-C grid (i.e., the two components are **not** co-located). To convert to earth coordinates, _u_ and _v_ must be mapped to the _rho_ (tracer) points grid where _angle_ is defined, and the rotation applied. See the [NOAA Tides and Currents FAQ](https://tidesandcurrents.noaa.gov/ofs/ofs_faq.html#16) on how to apply the rotation once _u,v_ are mapped to the _rho_ points grid. Some output files include variables with suffixes __eastward_ and __northward_ which are reported at the _rho_ (tracer) coordinates with the rotation already applied. 
 
 
 ### Results
