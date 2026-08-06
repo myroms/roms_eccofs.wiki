@@ -36,6 +36,8 @@ Outputs from the data assimilative real-time system operated by the ECCOFS group
   - sea surface temperature, salinity and velocity (eastward, northward)   
   - temperature, salinity and velocity (eastward, northward) at depths of 2 m, 50 m, and 100 m
 
+* **STA: 1-hourly time series (ROMS "Stations" files) of sea level, temperature, salinity and 3-D velocity at selected locations corresponding to sustained or repeat observing sites operated by NDBC, CO-OPS, GLOSS, IOOS Regional Associations, and various NSF research programs. 
+
 #### File name schema:
 
 * In the **AVG** and **HIS** collections, the date string encoded in the file name is the start date of the 3-day data assimilation window over which the inner loops of the  4D-Var Tangent Linear (TLM) and Adjoint (ADM) models are iterated. Filename suffices 0001, 0002 and 0003 denote the 3 days of assimilation _analysis_, whereas suffices 0004 through 0008 denote the 5 days of _forecast_ initialized from the end state of the 3-day analysis cycle. Each file has one day of output. For example, on 15 June 2026, observations for the preceding 3 days **June 12**, 13 and 14, will be assimilated, and files for this cycle will be denoted eccofs_avg_20260612_000[1,2,3].nc. File eccofs_avg_20260612_0004.nc will be the forecast for June 15, the first day since analysis. Subsequent files eccofs_avg_**20260612**_000[5,6,7,8].nc will be the forecasts for June 16, 17, 18 and 19, respectively. In all cases, the **_ocean_time_** variable in each file can be interrogated to determine the correct time coordinate for the data in that file. 
