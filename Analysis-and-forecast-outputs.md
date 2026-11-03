@@ -42,7 +42,7 @@ Outputs from the data assimilative real-time system operated by the ECCOFS group
 
 ### Input collections: 
 
-* **FRC: Meteorological forcing** (hourly data) used in the analysis step and first 48 hours of forecast. These data are a merger of HRRR over the continental US, padded by GFS to complete the ECCOFS domain extent. GFS data are interpolated to match the HRRR resolution. There are separate files for each field required by the ROMS COARE3.5 Bulk Fluxes algorithm. Not provided here are the GFS-only data used for forecast days 3 to 5 (for which HRRR is not available). 
+* **FRC: Meteorological forcing** (hourly data) used in the analysis step and first 48 hours of forecast. These data are a merger of HRRR over the continental US, padded by GFS to complete the ECCOFS domain extent. GFS data are interpolated to match the HRRR resolution. There are separate files for each field required by the ROMS COARE3.5 Bulk Fluxes algorithm. Not provided here are the GFS-only data used for forecast days 3 to 5 (for which HRRR is not available). To conserve storage space, the data in these files are packed as short integers with *scale_factor* and *add_offset* attributes. The factors are consistent across all files so that it would be admissible to NetCDF concatenate them.
 
 * **RIV: River inflow** data used in each cycle derived from GloFAS for 93 largest discharge point sources. 
 
