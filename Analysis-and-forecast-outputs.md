@@ -46,7 +46,7 @@ Outputs from the data assimilative real-time system operated by the ECCOFS group
 
 * **RIV: River inflow** data used in each cycle derived from GloFAS for 93 largest discharge point sources. 
 
-* **OBS: Observations assimilated in each cycle.** The format is peculiar to ROMS 4D-Var, but is largely self-describing with internal metadata noting that *obs_type* encodes the state variable (e.g., sea level, temperature), *obs_provenance* encodes the observing platform (e.g., satellite name, in situ platform from Copernicus CORA collection), and assumed observation error *obs_error*.
+* **OBS: Observations assimilated in each cycle.** The format is peculiar to ROMS 4D-Var, but is largely self-describing with internal metadata noting that *obs_type* encodes the state variable (e.g., sea level, temperature), *obs_provenance* encodes the observing platform (e.g., satellite name, in situ platform from Copernicus CORA collection), and the assumed observation error is *obs_error*. The two files with the same time stamp (differing by the suffix _3km) have the same observation data, and differ only in the discrete ROMS grid coordinates (*obs_Xgrid, obs_Ygrid*). Both are provided here anticipating experimentation by other users on 4D-Var methods with ECCOFS. 
 
 ### A note on ROMS velocities 
 
