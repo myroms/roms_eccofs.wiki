@@ -6,6 +6,7 @@
   * [Observation operators](Observations#Observation-operators)
   * [Observations assimilated](Observations#Observations-assimilated)
 * [[Analysis and forecast outputs]]
+  * [Timing and duration of cycles](Analysis-and-forecast-outputs#Timing-and-duration-of-cycles)
 * [[Meet the Team]]  
 * [[Contact]]  
 * [[References]]  
