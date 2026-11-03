@@ -7,6 +7,7 @@
   * [Observations assimilated](Observations#Observations-assimilated)
 * [[Analysis and forecast outputs]]
   * [Timing and duration of cycles](Analysis-and-forecast-outputs#Timing-and-duration-of-cycles)
+  * [Browse visualizations at Fathom Science](Analysis-and-forecast-outputs#Browse-visualizations-at-Fathom-Science)
 * [[Meet the Team]]  
 * [[Contact]]  
 * [[References]]  
