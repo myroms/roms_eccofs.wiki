@@ -10,9 +10,9 @@ Andrew Moore
 
 Ruoying He  
 
-## Partner institutions
+## Co-investigators and participants
 
-### Rutgers
+### Rutgers University
 
 Youstina Elzahaby
 
@@ -39,7 +39,5 @@ Michael Gray
 Alex Kurapov
 
 Bahram Khazaei
-
-AJ Kammerer
 
 Parisa Heidary
